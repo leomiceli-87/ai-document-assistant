@@ -1,0 +1,18 @@
+flowchart TB
+    Client["API client"] --> Security["JWT security filter"]
+    Security --> Controllers["REST controllers"]
+    Controllers --> Services["Application services"]
+
+    Services --> PDF["PDFBox extractor"]
+    Services --> Chunker["Text chunker"]
+    Services --> Embed["EmbeddingProvider"]
+    Services --> RAG["RAG service"]
+
+    RAG --> Search["VectorStore"]
+    RAG --> Prompt["Prompt builder"]
+    RAG --> Chat["ChatProvider"]
+
+    Services --> JPA["Spring Data JPA"]
+    Search --> PG[("PostgreSQL + pgvector")]
+    JPA --> PG
+    Flyway["Flyway migrations"] --> PG

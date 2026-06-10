@@ -1,0 +1,16 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+app:
+  jwt:
+    secret: dGVzdC1zZWNyZXQtdGhhdC1pcy1hdC1sZWFzdC0zMi1ieXRlcy1sb25n
+    expiration-seconds: 3600
+  ai:
+    embedding-provider: local
+    chat-provider: local
+  rag:
+    chunk-size: 300
+    chunk-overlap: 50
+    default-top-k: 3
